@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroDrop | Professional File Sharing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h1>AeroDrop</h1>
+            </div>
+            <p class="subtitle">Secure, lightning-fast file sharing.</p>
+        </header>
+        <!-- View 1: Upload Zone -->
+        <section id="upload-view" class="view active">
+            <div class="drop-zone" id="drop-zone">
+                <div class="drop-zone-content">
+                    <div class="icon-container">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3>Drag & Drop your files here</h3>
+                    <p>or</p>
+                    <button class="browse-btn" id="browse-btn">Browse Files</button>
+                    <input type="file" id="file-input" hidden>
+                </div>
+            </div>
+        </section>
+        <!-- View 2: Uploading -->
+        <section id="progress-view" class="view">
+            <div class="uploading-container">
+                <h3 id="upload-filename">document.pdf</h3>
+                <p class="upload-status">Uploading... <span id="progress-text">0%</span></p>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+                <button class="cancel-btn" id="cancel-btn">Cancel</button>
+            </div>
+        </section>
+        <!-- View 3: Success & Share -->
+        <section id="success-view" class="view">
+            <div class="success-container">
+                <div class="success-icon-wrapper">
+                    <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <h3>Upload Complete!</h3>
+                <p>Your file is ready to share.</p>
+                
+                <div class="link-container">
+                    <input type="text" id="share-link" value="https://aerodrop.app/share/xyz123" readonly>
+                    <button id="copy-btn" class="copy-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <button class="new-upload-btn" id="new-upload-btn">Upload Another File</button>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
